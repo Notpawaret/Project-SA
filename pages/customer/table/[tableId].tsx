@@ -11,7 +11,7 @@ import {
   addOrder,
 } from "/lib/api";
 
-// Type สำหรับเมนู
+// ---------- Interfaces ----------
 interface MenuItem {
   id: string;
   name: string;
@@ -38,15 +38,17 @@ interface Order {
   id: string;
   tableId: string;
   items: OrderItem[];
-  orderStatus: string;
-  billStatus: string;
+  orderStatus: "active" | "completed" | "closed" | "cancelled";
+  billStatus: "unpaid" | "paid";
   dateTime: string;
+  updatedAt?: string;
 }
 
+// ---------- Component ----------
 export default function TablePage() {
   const router = useRouter();
   const { tableId } = router.query;
-  const tid = Array.isArray(tableId) ? tableId[0] : tableId; // normalize
+  const tid = Array.isArray(tableId) ? tableId[0] : tableId;
 
   const [order, setOrder] = useState<Order | null>(null);
   const [menus, setMenus] = useState<MenuItem[]>([]);
@@ -83,15 +85,20 @@ export default function TablePage() {
             : null;
 
         if (existingOrderId) {
-          const data = await getOrder(existingOrderId);
-          if (
-            data &&
-            data.orderStatus === "active" &&
-            data.billStatus !== "paid"
-          ) {
-            setOrder(data);
-            return;
-          } else {
+          try {
+            const data = await getOrder(existingOrderId);
+            if (
+              data &&
+              data.orderStatus === "active" &&
+              data.billStatus !== "paid"
+            ) {
+              setOrder(data);
+              return;
+            } else {
+              localStorage.removeItem(`order-${tid}`);
+            }
+          } catch (err) {
+            console.warn("order ใน localStorage ใช้ไม่ได้ ลบแล้วสร้างใหม่");
             localStorage.removeItem(`order-${tid}`);
           }
         }
@@ -157,7 +164,10 @@ export default function TablePage() {
             <div>
               <strong>เวลา:</strong>{" "}
               {order.dateTime
-                ? new Date(order.dateTime).toLocaleString()
+                ? new Date(order.dateTime).toLocaleString("th-TH", {
+                    dateStyle: "short",
+                    timeStyle: "short",
+                  })
                 : "-"}
             </div>
           </>
@@ -243,9 +253,11 @@ export default function TablePage() {
                   </div>
                   <button
                     className={styles.orderBtn}
+                    disabled={!order} // ✅ ป้องกันกดก่อน order ถูกสร้าง
                     onClick={() =>
+                      order &&
                       router.push(
-                        `/customer/table/${tid}/menu/${menu.id}?orderId=${order?.id}&tableId=${tid}`
+                        `/customer/table/${tid}/menu/${menu.id}?orderId=${order.id}&tableId=${tid}`
                       )
                     }
                   >

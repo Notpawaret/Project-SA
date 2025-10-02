@@ -18,8 +18,8 @@ type Ingredient = {
   id: string;
   name: string;
   category: string;
-  status: string;
-  amount: number;
+  status: "คงเหลือ" | "หมด";
+  stock: number;
   unit: string;
   detail: string;
   price: number;
@@ -31,9 +31,9 @@ type OrderItem = {
   name: string;
   qty: number;
   price: number;
-  status: string;
+  status: "pending" | "done" | "cancelled";
   category: string;
-  toppings: any[]; // อาจเป็น array ของ id หรือ object
+  toppings: any[];
   note?: string;
 };
 
@@ -41,7 +41,7 @@ type Order = {
   id: string;
   tableId: string;
   items: OrderItem[];
-  orderStatus: "active" | "done" | "cancelled";
+  orderStatus: "active" | "completed" | "closed" | "cancelled";
   billStatus: "unpaid" | "paid";
   dateTime: string;
 };
@@ -52,6 +52,7 @@ export default function ChefOrders() {
   const [menus, setMenus] = useState<any[]>([]);
   const [toppings, setToppings] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [hideDone, setHideDone] = useState(false);
 
   // โหลดข้อมูลครั้งแรก
   useEffect(() => {
@@ -66,11 +67,14 @@ export default function ChefOrders() {
           ]);
 
         setOrders(Array.isArray(ordersRes) ? ordersRes : []);
-        setMenus(menusRes);
-        setIngredients(ingredientsRes);
-        setToppings(toppingsRes);
+        setMenus(Array.isArray(menusRes) ? menusRes : []);
+        setIngredients(Array.isArray(ingredientsRes) ? ingredientsRes : []);
+        setToppings(Array.isArray(toppingsRes) ? toppingsRes : []);
 
-        localStorage.setItem("ingredientsData", JSON.stringify(ingredientsRes));
+        localStorage.setItem(
+          "ingredientsData",
+          JSON.stringify(ingredientsRes)
+        );
       } catch (error) {
         console.error("Error fetching data:", error);
       } finally {
@@ -84,7 +88,7 @@ export default function ChefOrders() {
   /** รวม items ที่ยังไม่เสร็จ */
   const pendingItems = useMemo(() => {
     const activeOrders = orders.filter(
-      (o) => o.orderStatus !== "done" && o.orderStatus !== "cancelled"
+      (o) => o.orderStatus !== "completed" && o.orderStatus !== "cancelled"
     );
 
     return activeOrders.flatMap((o) =>
@@ -98,16 +102,6 @@ export default function ChefOrders() {
       })
     );
   }, [orders, menus]);
-
-  // ✅ ไม่ลบ item แต่ซ่อนเฉพาะ done
-  const clearDoneOrders = () => {
-    setOrders((prev) =>
-      prev.map((o) => ({
-        ...o,
-        items: o.items.filter((it) => it.status !== "done"),
-      }))
-    );
-  };
 
   const totalPendingQty = useMemo(
     () => pendingItems.reduce((s, it) => s + it.qty, 0),
@@ -160,7 +154,7 @@ export default function ChefOrders() {
             {categories.map((cat) => {
               const filteredItems = isDataLoaded
                 ? orders
-                    .filter((o) => o.orderStatus !== "done")
+                    .filter((o) => o.orderStatus !== "completed")
                     .flatMap((o) =>
                       o.items.map((item) => {
                         const menuInfo = menus.find(
@@ -214,8 +208,11 @@ export default function ChefOrders() {
         <div className={styles.board}>
           <section className={styles.col}>
             <div className={styles.topButtons}>
-              <button className={styles.orangeBtn} onClick={clearDoneOrders}>
-                เคลียร์คำสั่งซื้อที่เสร็จ
+              <button
+                className={styles.orangeBtn}
+                onClick={() => setHideDone(!hideDone)}
+              >
+                {hideDone ? "แสดงเมนูที่เสร็จแล้ว" : "ซ่อนเมนูที่เสร็จแล้ว"}
               </button>
             </div>
 
@@ -240,143 +237,151 @@ export default function ChefOrders() {
 
                   {/* รายการอาหาร */}
                   <ul className={styles.cardList}>
-                    {order.items.map((item, idx) => (
-                      <li
-                        key={`${order.id}-${idx}`}
-                        className={styles.cardItemRow}
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          gap: "8px",
-                        }}
-                      >
-                        <div
+                    {order.items
+                      .filter((item) => (hideDone ? item.status !== "done" : true))
+                      .map((item, idx) => (
+                        <li
+                          key={`${order.id}-${idx}`}
+                          className={styles.cardItemRow}
                           style={{
                             display: "flex",
-                            flexDirection: "column",
-                            flex: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            gap: "8px",
                           }}
                         >
-                          <div style={{ fontWeight: "bold" }}>
-                            {item.qty} x {item.name}
+                          <div
+                            style={{
+                              display: "flex",
+                              flexDirection: "column",
+                              flex: 1,
+                            }}
+                          >
+                            <div style={{ fontWeight: "bold" }}>
+                              {item.qty} x {item.name}
+                            </div>
+
+                            {item.toppings && item.toppings.length > 0 && (
+                              <div className={styles.toppingText}>
+                                รายละเอียด: {formatToppings(item.toppings)}
+                              </div>
+                            )}
+
+                            {item.note && (
+                              <div className={styles.noteText}>
+                                หมายเหตุ: {item.note}
+                              </div>
+                            )}
                           </div>
 
-                          {item.toppings && item.toppings.length > 0 && (
-                            <div className={styles.toppingText}>
-                              รายละเอียด: {formatToppings(item.toppings)}
-                            </div>
-                          )}
+                          {/* ปุ่ม ✔ ✖ */}
+                          <div style={{ display: "flex", gap: "8px" }}>
+                            <button
+                              className={styles.primaryBtn}
+                              style={{
+                                width: "auto",
+                                padding: "6px 12px",
+                                fontWeight: "bold",
+                              }}
+                              onClick={async () => {
+                                try {
+                                  await updateChefItemStatus(
+                                    order.id,
+                                    idx,
+                                    "done"
+                                  );
 
-                          {item.note && (
-                            <div className={styles.noteText}>
-                              หมายเหตุ: {item.note}
-                            </div>
-                          )}
-                        </div>
+                                  setOrders((prev) =>
+                                    prev.map((o) => {
+                                      if (o.id !== order.id) return o;
 
-                        {/* ปุ่ม ✔ ✖ */}
-                        <div style={{ display: "flex", gap: "8px" }}>
-                          <button
-                            className={styles.primaryBtn}
-                            style={{
-                              width: "auto",
-                              padding: "6px 12px",
-                              fontWeight: "bold",
-                            }}
-                            onClick={async () => {
-                              try {
-                                await updateChefItemStatus(
-                                  order.id,
-                                  idx,
-                                  "done"
-                                );
+                                      const updatedItems = o.items.map((it, i) =>
+                                        i === idx
+                                          ? { ...it, status: "done" }
+                                          : it
+                                      );
 
-                                setOrders((prev) =>
-                                  prev.map((o) => {
-                                    if (o.id !== order.id) return o;
+                                      const allDone = updatedItems.every(
+                                        (it) =>
+                                          it.status === "done" ||
+                                          it.status === "cancelled"
+                                      );
 
-                                    const updatedItems = o.items.map((it, i) =>
-                                      i === idx
-                                        ? { ...it, status: "done" }
-                                        : it
-                                    );
+                                      if (allDone) {
+                                        completeOrder(order.id).catch(
+                                          console.error
+                                        );
+                                      }
 
-                                    const allDone = updatedItems.every(
-                                      (it) => it.status === "done"
-                                    );
+                                      return {
+                                        ...o,
+                                        items: updatedItems,
+                                        orderStatus: allDone
+                                          ? "completed"
+                                          : o.orderStatus,
+                                      };
+                                    })
+                                  );
+                                } catch (err) {
+                                  console.error("Error updating item:", err);
+                                  alert("ไม่สามารถอัปเดตสถานะเมนูได้");
+                                }
+                              }}
+                            >
+                              {item.status === "done" ? "ทำเสร็จแล้ว" : "✔"}
+                            </button>
 
-                                    if (allDone) {
-                                      completeOrder(order.id).catch(console.error);
-                                    }
+                            <button
+                              className={styles.cancelBtn}
+                              style={{
+                                width: "40px",
+                                height: "40px",
+                                padding: 0,
+                              }}
+                              onClick={async () => {
+                                try {
+                                  await cancelItem(order.id, idx);
 
-                                    return {
-                                      ...o,
-                                      items: updatedItems,
-                                      orderStatus: allDone
-                                        ? "done"
-                                        : o.orderStatus,
-                                    };
-                                  })
-                                );
-                              } catch (err) {
-                                console.error("Error updating item:", err);
-                                alert("ไม่สามารถอัปเดตสถานะเมนูได้");
-                              }
-                            }}
-                          >
-                            {item.status === "done" ? "ทำเสร็จแล้ว" : "✔"}
-                          </button>
+                                  setOrders((prev) =>
+                                    prev.map((o) => {
+                                      if (o.id !== order.id) return o;
 
-                          <button
-                            className={styles.cancelBtn}
-                            style={{
-                              width: "40px",
-                              height: "40px",
-                              padding: 0,
-                            }}
-                            onClick={async () => {
-                              try {
-                                await cancelItem(order.id, idx);
+                                      const updatedItems = o.items.map((it, i) =>
+                                        i === idx
+                                          ? { ...it, status: "cancelled" }
+                                          : it
+                                      );
 
-                                setOrders((prev) =>
-                                  prev.map((o) => {
-                                    if (o.id !== order.id) return o;
+                                      const allCancelled = updatedItems.every(
+                                        (it) => it.status === "cancelled"
+                                      );
 
-                                    const updatedItems = o.items.map((it, i) =>
-                                      i === idx
-                                        ? { ...it, status: "cancelled" }
-                                        : it
-                                    );
+                                      if (allCancelled) {
+                                        cancelOrder(order.id).catch(
+                                          console.error
+                                        );
+                                      }
 
-                                    const allCancelled = updatedItems.every(
-                                      (it) => it.status === "cancelled"
-                                    );
-
-                                    if (allCancelled) {
-                                      cancelOrder(order.id).catch(console.error);
-                                    }
-
-                                    return {
-                                      ...o,
-                                      items: updatedItems,
-                                      orderStatus: allCancelled
-                                        ? "cancelled"
-                                        : o.orderStatus,
-                                    };
-                                  })
-                                );
-                              } catch (err) {
-                                console.error("Error cancelling item:", err);
-                                alert("ไม่สามารถยกเลิกเมนูได้");
-                              }
-                            }}
-                          >
-                            ✖
-                          </button>
-                        </div>
-                      </li>
-                    ))}
+                                      return {
+                                        ...o,
+                                        items: updatedItems,
+                                        orderStatus: allCancelled
+                                          ? "cancelled"
+                                          : o.orderStatus,
+                                      };
+                                    })
+                                  );
+                                } catch (err) {
+                                  console.error("Error cancelling item:", err);
+                                  alert("ไม่สามารถยกเลิกเมนูได้");
+                                }
+                              }}
+                            >
+                              ✖
+                            </button>
+                          </div>
+                        </li>
+                      ))}
                   </ul>
 
                   {/* สถานะ */}
@@ -384,14 +389,14 @@ export default function ChefOrders() {
                     สถานะ:{" "}
                     <span
                       className={
-                        order.orderStatus === "done"
+                        order.orderStatus === "completed"
                           ? styles.statusDoneText
                           : order.orderStatus === "cancelled"
                           ? styles.statusCancelledText
                           : styles.statusPendingText
                       }
                     >
-                      {order.orderStatus === "done"
+                      {order.orderStatus === "completed"
                         ? "✅ ทำเสร็จแล้ว"
                         : order.orderStatus === "cancelled"
                         ? "❌ ยกเลิกแล้ว"

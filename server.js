@@ -13,8 +13,6 @@ import { fileURLToPath } from "url";
 import PDFDocument from "pdfkit";
 import next from "next";
 import multer from "multer";
-import assert from "assert";
-import dotenv from "dotenv";
 import path from "path";
 
 const dev = process.env.NODE_ENV !== "production";
@@ -25,7 +23,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = process.env.PORT || 3000;
-
 
 async function main() {
   await appNext.prepare();
@@ -81,7 +78,6 @@ async function main() {
         console.error("SSE client write error:", e);
       }
     });
-
   }
 
   app.get("/api/events", (req, res) => {
@@ -98,7 +94,7 @@ async function main() {
   });
 
   // ---------- Validation & Helpers ----------
-  function assert(cond, msg, status = 400) {
+  function check(cond, msg, status = 400) {
     if (!cond) {
       const err = new Error(msg);
       err.status = status;
@@ -148,7 +144,7 @@ async function main() {
     app.get(`/api/${resource}/:id`, wrap(async (req, res) => {
       const data = await readJSON(file);
       const item = data.find((x) => x.id === req.params.id);
-      assert(item, `${resource} not found`, 404);
+      check(item, `${resource} not found`, 404);
       res.json(item);
     }));
 
@@ -157,7 +153,6 @@ async function main() {
       const body = req.body || {};
       if (validate) await validate(body, true);
 
-      // ✅ ใช้ id จาก client ถ้ามี, ถ้าไม่มีค่อย gen
       const newItem = { ...body };
       if (!newItem.id) {
         newItem.id = uuidv4();
@@ -172,7 +167,7 @@ async function main() {
     app.put(`/api/${resource}/:id`, wrap(async (req, res) => {
       const data = await readJSON(file);
       const idx = data.findIndex((x) => x.id === req.params.id);
-      assert(idx !== -1, `${resource} not found`, 404);
+      check(idx !== -1, `${resource} not found`, 404);
       const body = req.body || {};
       if (validate) await validate(body, false);
       const updated = { ...data[idx], ...body, id: req.params.id };
@@ -185,7 +180,7 @@ async function main() {
     app.delete(`/api/${resource}/:id`, wrap(async (req, res) => {
       const data = await readJSON(file);
       const idx = data.findIndex((x) => x.id === req.params.id);
-      assert(idx !== -1, `${resource} not found`, 404);
+      check(idx !== -1, `${resource} not found`, 404);
       const removed = data.splice(idx, 1)[0];
       await writeJSON(file, data);
       broadcast(`${resource}:deleted`, removed);
@@ -455,14 +450,15 @@ async function main() {
   // recipes as a collection
   crudRoutes("recipes", (b) => {
     // Example schema:
-    // { id, menuId, ingredients: [{ ingredientId, qty }] }
-    assert(isNonEmptyStr(b.menuId), "menuId ต้องไม่ว่าง");
-    assert(Array.isArray(b.ingredients), "ingredients ต้องเป็น array");
+    // { id, menuId, ingredients: [{ ingredientId, amount }] }
+    check(isNonEmptyStr(b.menuId), "menuId ต้องไม่ว่าง");
+    check(Array.isArray(b.ingredients), "ingredients ต้องเป็น array");
     b.ingredients.forEach((ri) => {
-      assert(isNonEmptyStr(ri.ingredientId), "ingredientId ต้องไม่ว่าง");
-      assert(isPositiveInt(ri.qty), "qty ต้องเป็นจำนวนเต็มบวก");
+      check(isNonEmptyStr(ri.ingredientId), "ingredientId ต้องไม่ว่าง");
+      check(isPositiveInt(ri.amount), "amount ต้องเป็นจำนวนเต็มบวก");
     });
   });
+
 
   // ---------- Reservations ----------
   function isOverlap(start1, end1, start2, end2) {
@@ -593,6 +589,15 @@ async function main() {
     broadcast("reservations:created", newRes);
     res.status(201).json(newRes);
   }));
+
+  // ---------- Reservations (เพิ่ม GET by id) ----------
+  app.get("/api/reservations/:id", wrap(async (req, res) => {
+    const reservations = await readJSON("reservations");
+    const reservation = reservations.find((r) => r.id === req.params.id);
+    check(reservation, "reservation not found", 404);
+    res.json(reservation);
+  }));
+
 
   // PATCH cancel reservation
   app.patch("/api/reservations/:id/cancel", wrap(async (req, res) => {
@@ -788,7 +793,6 @@ async function main() {
   }));
 
   // ----- Order Items -----
-  // ----- Order Items -----
   // POST add item
   app.post("/api/orders/:id/items", wrap(async (req, res) => {
     const { menuId, name, qty, price, toppings, note } = req.body || {};
@@ -893,48 +897,61 @@ async function main() {
   // ใช้สำหรับอัปเดตข้อมูลบางส่วนของ order (เช่น items, orderStatus, billStatus)
   // ================================================
   app.patch("/api/orders/:id", wrap(async (req, res) => {
-    const { id } = req.params;
-    const body = req.body; // { items, orderStatus, billStatus, ... }
-    const orders = await readJSON("orders");
+  const { id } = req.params;
+  const body = req.body;
+  const orders = await readJSON("orders");
 
-    // หา order ที่ต้องการ
-    const idx = orders.findIndex(o => o.id === id);
-    if (idx === -1) {
-      return res.status(404).json({ error: "Order not found" });
-    }
+  const idx = orders.findIndex(o => o.id === id);
+  if (idx === -1) {
+    return res.status(404).json({ error: "Order not found" });
+  }
 
-    // ตรวจสอบข้อมูลที่ส่งมา (ถ้ามี)
-    if (body.orderStatus !== undefined) {
-      assert(
-        ["active", "completed", "cancelled", "closed"].includes(body.orderStatus),
-        "Invalid orderStatus"
+  const order = orders[idx];
+
+  if (body.items !== undefined) {
+    assert(Array.isArray(body.items), "items must be an array");
+
+    const mergedItems = [...(order.items || [])];
+
+    body.items.forEach((newItem) => {
+      const found = mergedItems.find(
+        (m) =>
+          m.menuId === newItem.menuId &&
+          JSON.stringify(m.toppings || []) === JSON.stringify(newItem.toppings || []) &&
+          (m.note || "") === (newItem.note || "")
       );
-    }
 
-    if (body.billStatus !== undefined) {
-      assert(
-        ["unpaid", "paid"].includes(body.billStatus),
-        "Invalid billStatus"
-      );
-    }
+      if (found) {
+        found.qty = Number(found.qty || 0) + Number(newItem.qty || 0);
+      } else {
+        mergedItems.push(newItem);
+      }
+    });
 
-    if (body.items !== undefined) {
-      assert(Array.isArray(body.items), "items must be an array");
-    }
+    order.items = mergedItems;
+  }
 
-    // อัปเดตเฉพาะฟิลด์ที่ส่งมา
-    orders[idx] = {
-      ...orders[idx],
-      ...body,
-      items: body.items ?? orders[idx].items,
-      updatedAt: new Date().toISOString(),
-    };
+  if (body.orderStatus !== undefined) {
+    assert(
+      ["active", "completed", "cancelled", "closed"].includes(body.orderStatus),
+      "Invalid orderStatus"
+    );
+    order.orderStatus = body.orderStatus;
+  }
 
-    // บันทึกกลับลงไฟล์
-    await writeJSON("orders", orders);
+  if (body.billStatus !== undefined) {
+    assert(["unpaid", "paid"].includes(body.billStatus), "Invalid billStatus");
+    order.billStatus = body.billStatus;
+  }
 
-    res.json(orders[idx]);
-  }));
+  order.updatedAt = new Date().toISOString();
+
+  orders[idx] = order;
+  await writeJSON("orders", orders);
+
+  res.json(order);
+}));
+
 
   // ---------- MyOrder (Cart) ----------
   // เพิ่มของลงตะกร้า
@@ -1004,20 +1021,19 @@ async function main() {
   // อัปเดตสถานะ item (พร้อมตัด stock)
   app.patch("/api/chef/orders/:orderId/items/:idx/status", wrap(async (req, res) => {
     const { status } = req.body || {};
-    assert(["pending", "done", "cancelled"].includes(status), "status ไม่ถูกต้อง");
+    check(["pending", "done", "cancelled"].includes(status), "status ไม่ถูกต้อง");
 
     const orders = await readJSON("orders");
     const order = orders.find((o) => o.id === req.params.orderId);
-    assert(order, "order not found", 404);
+    check(order, "order not found", 404);
 
     const idx = parseInt(req.params.idx, 10);
-    assert(Number.isInteger(idx) && idx >= 0 && idx < order.items.length, "item not found", 404);
+    check(Number.isInteger(idx) && idx >= 0 && idx < order.items.length, "item not found", 404);
 
     order.items[idx].status = status;
 
-    // ถ้า status = done → ตัด stock ingredients ตาม recipes
     if (status === "done") {
-      const recipes = await readJSON("recipes"); // [{id,menuId,ingredients:[{ingredientId,qty}]}]
+      const recipes = await readJSON("recipes"); // [{id,menuId,ingredients:[{ingredientId,amount}]}]
       const ingredients = await readJSON("ingredients");
       const item = order.items[idx];
       const recipe = recipes.find((r) => r.menuId === item.menuId);
@@ -1025,9 +1041,9 @@ async function main() {
         recipe.ingredients.forEach((ri) => {
           const ing = ingredients.find((i) => i.id === ri.ingredientId);
           if (ing) {
-            const used = Number(ri.qty) * Number(item.qty);
+            const used = Number(ri.amount) * Number(item.qty); // ✅ ใช้ amount แทน qty
             ing.stock = Math.max(0, Number(ing.stock) - (Number.isFinite(used) ? used : 0));
-            ing.status = ing.stock > 0 ? "คงเหลือ" : "หมด";   // ✅ อัปเดตสถานะอัตโนมัติ
+            ing.status = ing.stock > 0 ? "คงเหลือ" : "หมด";
           }
         });
         await writeJSON("ingredients", ingredients);
@@ -1038,6 +1054,7 @@ async function main() {
     broadcast("chef:itemUpdated", { orderId: order.id, index: idx, item: order.items[idx] });
     res.json(order.items[idx]);
   }));
+
 
   // ---------- Cashier API ----------
   // แนะนำโต๊ะที่เหมาะ
@@ -1179,6 +1196,15 @@ async function main() {
 
     res.status(201).json(newInvoice);
   }));
+
+  // ---------- Invoices (เพิ่ม GET by id) ----------
+  app.get("/api/invoices/:id", wrap(async (req, res) => {
+    const invoices = await readJSON("invoices");
+    const invoice = invoices.find((i) => i.id === req.params.id);
+    check(invoice, "invoice not found", 404);
+    res.json(invoice);
+  }));
+
 
   // ---------- Reports ----------
   app.get("/api/reports/sales", wrap(async (_req, res) => {

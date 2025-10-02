@@ -1,19 +1,20 @@
 // ---------- โต๊ะ ----------
 export interface Table {
-  id: string; // รหัสโต๊ะ เช่น T1, T2
-  capacity: number; // ความจุของโต๊ะ
-  status: "available" | "occupied" | "reserved"; // สถานะโต๊ะ
-  qr: string; // path ของไฟล์ QR
+  id: string; // เช่น T1, T2
+  capacity: number; // ความจุ
+  status: "available" | "occupied" | "reserved";
+  qr: string; // path QR
 }
 
 // ---------- การจองโต๊ะ ----------
 export interface Reservation {
-  id: string; // รหัสการจอง เช่น R001
-  tableId: string; // โต๊ะที่จอง
-  name: string; // ชื่อลูกค้า
-  phone: string; // เบอร์โทร
-  dateTime: string; // วันที่และเวลาที่จอง (ISO string)
-  people: number; // จำนวนคน
+  id: string;
+  tableId: string;
+  name: string;
+  phone: string;
+  dateTime: string; // ISO string
+  people: number;
+  status: "active" | "cancelled"; // ✅ server ใช้
 }
 
 // ---------- ท็อปปิ้ง ----------
@@ -29,7 +30,7 @@ export interface OrderItem {
   name: string; // snapshot ตอนสั่ง
   qty: number;
   price: number; // snapshot ตอนสั่ง
-  status: "pending" | "preparing" | "done" | "cancelled"; // ✅ เพิ่ม cancelled
+  status: "pending" | "done" | "cancelled"; // ✅ server รองรับ 3 ค่า
   toppings: Topping[];
   note?: string;
 }
@@ -39,9 +40,10 @@ export interface Order {
   id: string;
   tableId: string;
   items: OrderItem[];
-  orderStatus: "active" | "completed" | "closed" | "cancelled"; // ✅ เพิ่ม cancelled
-  billStatus: "not_billed" | "unpaid" | "paid";
+  orderStatus: "active" | "completed" | "closed" | "cancelled";
+  billStatus: "unpaid" | "paid"; // ✅ server ใช้ 2 ค่า
   dateTime: string;
+  updatedAt?: string;
 }
 
 // ---------- เมนูอาหาร ----------
@@ -62,11 +64,11 @@ export interface Ingredient {
   id: string;
   name: string;
   category: string;
-  status: "available" | "out_of_stock";
-  stock: number; // ✅ แก้จาก amount → stock
+  status: "คงเหลือ" | "หมด"; // ✅ server เก็บเป็นไทย
+  stock: number;
   unit: string;
   detail: string;
-  price: number; // ราคาต่อหน่วย
+  price: number;
 }
 
 // ---------- พนักงาน ----------
@@ -74,7 +76,7 @@ export interface Employee {
   id: string;
   name: string;
   age: number;
-  role: "cashier" | "chef" | "admin" | "waiter"; // ✅ ทำเป็น union type
+  role: "cashier" | "chef" | "admin" | "waiter";
   phone: string;
   email: string;
   startDate: string; // ISO string
@@ -91,32 +93,35 @@ export interface Category {
 // ---------- สูตรอาหาร (Recipe) ----------
 export interface RecipeItem {
   ingredientId: string;
-  amount: number; // ปริมาณที่ใช้
+  amount: number;
 }
-export type Recipe = Record<string, RecipeItem[]>; 
-// key = menuId
+export interface Recipe {
+  menuId: string;
+  ingredients: RecipeItem[];
+}
 
 // ---------- ใบเสร็จ / Invoice ----------
 export interface Invoice {
-  invoiceId: string;
+  id: string;
   orderId: string;
   tableId: string;
+  items: OrderItem[]; // snapshot ตอนออกบิล
   subtotal: number;
-  vat: number;
-  serviceCharge: number;
-  grandTotal: number;
-  paidAt: string; // ISO string
+  tax: number;
+  total: number;
+  cashier: string;
+  createdAt: string;
 }
 
 // ---------- ประวัติการสต็อก ----------
 export interface InventoryLog {
   id: string;
   ingredientId: string;
-  amount?: number; // ถ้าเป็นการเพิ่ม stock
+  amount?: number;
   price?: number;
-  adjustTo?: number; // ถ้าเป็นการปรับยอดตรงๆ
+  adjustTo?: number;
   note: string;
-  time: string; // ISO string
+  time: string;
 }
 
 // ---------- Audit Logs ----------
@@ -125,7 +130,7 @@ export interface LogAction {
   action: string; // เช่น create, update, delete, pay
   entity: string; // เช่น order, reservation, ingredient
   refId: string;
-  by: string; // ใครทำ เช่น admin, cashier
+  by: string;
   time: string;
 }
-export type AuditLog = LogAction[]; // เรียงจากใหม่ → เก่า
+export type AuditLog = LogAction[];

@@ -19,14 +19,14 @@ type Topping = {
 };
 
 export default function MenuDetail() {
-  const [quantity, setQuantity] = useState(1);
+  const [qty, setQty] = useState(1);
   const [selectedToppings, setSelectedToppings] = useState<Topping[]>([]);
   const [note, setNote] = useState("");
   const [menu, setMenu] = useState<Menu | null>(null);
   const [toppings, setToppings] = useState<Topping[]>([]);
 
   const router = useRouter();
-  const { menuId, tableId } = router.query; // ✅ เอา tableId มาใช้
+  const { menuId, tableId } = router.query;
   const tid = Array.isArray(tableId) ? tableId[0] : tableId;
   const id = Array.isArray(menuId) ? menuId[0] : menuId;
 
@@ -44,7 +44,7 @@ export default function MenuDetail() {
 
         const toppingData: Topping[] = await loadToppings();
 
-        // ✅ แสดงท็อปปิ้งเฉพาะเมนู M001–M004
+        // ✅ แสดงท็อปปิ้งเฉพาะเมนู M001–M004 (ตาม logic เดิม)
         if (["M001", "M002", "M003", "M004"].includes(id)) {
           setToppings(Array.isArray(toppingData) ? toppingData : []);
         } else {
@@ -66,12 +66,16 @@ export default function MenuDetail() {
     );
   };
 
+  // ✅ ฟังก์ชัน normalize topping ids (เพื่อ compare)
+  const normalizeToppings = (tops: Topping[]) =>
+    tops.map((t) => t.id).sort().join(",");
+
   const handleAddToCart = () => {
     if (!menu || !tid) return;
 
     const stored =
       typeof window !== "undefined"
-        ? localStorage.getItem(`myOrder-${tid}`) // ✅ key แยกตามโต๊ะ
+        ? localStorage.getItem(`myOrder-${tid}`)
         : null;
 
     let orders = stored ? JSON.parse(stored) : [];
@@ -80,24 +84,24 @@ export default function MenuDetail() {
     const idx = orders.findIndex(
       (o: any) =>
         o.menuId === menu.id &&
-        JSON.stringify(o.toppings) === JSON.stringify(selectedToppings) &&
+        normalizeToppings(o.toppings) === normalizeToppings(selectedToppings) &&
         o.note === note
     );
 
     if (idx > -1) {
-      orders[idx].quantity += quantity;
+      orders[idx].qty += qty; // ✅ ใช้ qty
     } else {
       orders.push({
         menuId: menu.id,
         name: menu.name,
-        quantity,
+        qty, // ✅ ใช้ qty
         price: menu.price,
         toppings: selectedToppings,
         note,
       });
     }
 
-    localStorage.setItem(`myOrder-${tid}`, JSON.stringify(orders)); // ✅ เก็บตามโต๊ะ
+    localStorage.setItem(`myOrder-${tid}`, JSON.stringify(orders));
     alert("เพิ่มลงตะกร้าแล้ว!");
   };
 
@@ -107,7 +111,7 @@ export default function MenuDetail() {
         {/* Left */}
         <div className={styles.menuDetailLeft}>
           <div className={styles.menuDetailBox}>
-            {menu ? (
+            {menu?.image ? (
               <img
                 className={styles.menuDetailImg}
                 src={menu.image}
@@ -122,7 +126,7 @@ export default function MenuDetail() {
                   justifyContent: "center",
                 }}
               >
-                กำลังโหลด...
+                {menu ? "ไม่มีภาพ" : "กำลังโหลด..."}
               </div>
             )}
           </div>
@@ -130,14 +134,14 @@ export default function MenuDetail() {
             <div className={styles.menuDetailQtyBox}>
               <button
                 className={styles.menuDetailQtyBtn}
-                onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                onClick={() => setQty(Math.max(1, qty - 1))}
               >
                 -
               </button>
-              <div className={styles.menuDetailQtyNum}>{quantity}</div>
+              <div className={styles.menuDetailQtyNum}>{qty}</div>
               <button
                 className={styles.menuDetailQtyBtn}
-                onClick={() => setQuantity(quantity + 1)}
+                onClick={() => setQty(qty + 1)}
               >
                 +
               </button>
