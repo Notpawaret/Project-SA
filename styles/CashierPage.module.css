@@ -1,0 +1,961 @@
+/* CashierPage.module.css */
+.page {
+  display: flex;
+  height: 100vh;
+  background: #FAF5F4;
+}
+/* Sidebar */
+.sidebar {
+  width: 450px;
+  background: #B03C24;
+  padding: 20px;
+  border-bottom-right-radius: 20px;
+  border-top-right-radius: 20px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  height:100vh;
+}
+.sidebarContent {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 14px;
+  box-sizing: border-box;
+  direction: ltr;
+  scrollbar-gutter: stable both-edges;
+  max-height: calc(100vh - 160px); /* ปรับตาม header/search/footer ของคุณ */
+  padding-right: 28px; /* เว้นที่สำหรับ scrollbar */
+}
+/* custom scrollbar (WebKit) */
+.sidebarContent::-webkit-scrollbar {
+  width: 10px;
+}
+.sidebarContent::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+}
+.sidebarContent::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.22);
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.02);
+}
+.sidebarContent::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,0,0,0.32);
+}
+
+/* Firefox */
+@supports (scrollbar-color: gray lightgray) {
+  .sidebarContent {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0,0,0,0.22) rgba(255,255,255,0.04);
+  }
+}
+.sidebarTitle {
+  font-size: 30px;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+.sidebarSearchRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.sidebarSearchInput {
+  flex: 1;
+  padding: 16px 20px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+  margin-right: 8px;
+  background-color: white;
+  color: black;
+}
+.sidebarSearchIcon {
+  background: #fff2;
+  border-radius: 6px;
+  padding: 6px 8px;
+  cursor: pointer;
+  font-size: 30px;
+}
+.sidebarSectionTitle {
+  font-weight: bold;
+  font-size: 18px;
+}
+.sidebarSectionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 22px;
+  text-align: left;
+  white-space: nowrap;
+  font-weight: bold;
+}
+.sidebarSectionIcon {
+  margin-left: 4px;
+  font-size:22px;
+  font-weight: bold;
+}
+.sidebarCard {
+  background: #FAF5F4;
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: row;
+  box-shadow: 0 2px 8px #0002;
+  box-sizing: border-box;
+}
+.sidebarCardReserved {
+  background: #FAF5F4;
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: row;
+  box-shadow: 0 2px 8px #0002;
+  box-sizing: border-box;
+}
+.sidebarCardHeader {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6px 10px;
+  gap: 2px;
+}
+.sidebarCardTimeReserved {
+  background: #E32802;
+  border-radius: 8px;
+  min-width: 80px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 16px;
+}
+.sidebarCardName {
+  font-weight: bold;
+  font-size: 15px;
+  color: #000;
+  margin-bottom: 2px;
+}
+.sidebarCardInfo {
+  font-size: 12px;
+  color: #333;
+  margin-bottom: 2px;
+}
+.sidebarCardTable {
+  font-size: 14px;
+  font-weight: bold;
+  color: #000;
+  padding-right: 12px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.sidebarCardPeople {
+  font-size: 13px;
+  color: #000;
+  margin-right: 10px;
+  margin-left:-5px ;
+  white-space: nowrap;
+}
+.sidebarCardTimeBox {
+  background: #4C0D01;
+  border-radius: 8px;
+  min-width: 80px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+}
+.sidebarCardTime {
+  color: #fff;
+  font-weight: bold;
+  font-size: 16px;
+}
+.sidebarCardContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6px 10px;
+  gap: 2px;
+}
+.sidebarCardRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 80px;
+  padding: 0 12px 0 0;
+  gap: 2px;
+}
+.sidebarCardStatus {
+  font-size: 13px;
+  color: #000;
+  margin-top: 20px;
+}
+.personicon {
+  margin-left:190px;
+  bottom: 20px;
+  font-size: 28px;
+}
+.personicon1 {
+  margin-left: 229px;
+  font-size: 28px;
+}
+/* Main */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #FAF5F4;
+  /* border-bottom: 8px solid #B03C24; */
+  padding: 6px 20px;
+  position: relative;
+}
+.header::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 32px;      
+  right: 32px;     
+  bottom: 0;
+  height: 8px;
+  background: #B03C24;
+  border-radius: 4px;
+}
+.headerDateRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #B03C24;
+  margin-top: 30px;
+  font-size: 24px;
+}
+.headerDateBtn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #B03C24;
+}
+.headerDateBox {
+  width: 30px;
+  height: 30px;
+  background: #e74c3c;
+  color: #fff;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+}
+.headerClock {
+  text-align: right;
+  color: #B03C24;
+  font-size: 24px;
+  font-weight: bold;
+}
+.headerClockDate {
+  font-size: 16px;
+}
+/* Table summary */
+.tableSummaryRow {
+  display: flex;
+  gap: 12px;
+  margin-left: 30px;
+  margin-top: 10px;
+}
+.tableSummaryTag {
+  background: #FD6344;
+  color: #fff;
+  border-radius: 16px;
+  padding: 2px 16px;
+  font-weight: bold;
+  font-size: 15px;
+  box-shadow: 0 2px 8px #0002;
+}
+.reserveBtn {
+  margin-top: 5px;
+}
+/* Legend */
+.legendCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.legendRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.legendIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  margin-right: 4px;
+  border: 2px solid #eee;
+}
+.legendIconAvailable {
+  background: #2ecc40;
+}
+.legendIconReserved {
+  background: #FD6344;
+}
+.legendIconOccupied {
+  background: #6e2c00;
+}
+.legendLabel {
+  font-weight: bold;
+  color: #222;
+  font-size: 17px;
+}
+/* Table grid */
+.tableGrid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 12px;
+  justify-items: center;
+  align-items: center;
+}
+.tableCard {
+  width: 120px;
+  height: 120px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  font-size: 20px;
+  box-shadow: 0 2px 8px #0002;
+  cursor: pointer;
+  position: relative;
+}
+.tableCardAvailable {
+  background: #2ecc40;
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+}
+.tableCardReserved {
+  background: #FD6344;
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+}
+.tableCardOccupied {
+  background: #6e2c00;
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+}
+.tableCardId {
+  font-weight: bold;
+  font-size: 28px;
+  margin-top: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tableCardSeats {
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tableCardStatus {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 13px;
+  color: #fff;
+  opacity: 0.8;
+}
+/* Modal Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.modal {
+  width: 960px;
+  max-width: calc(100% - 32px);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  display: flex;
+}
+.modalReserve {
+  width: 880px;
+  max-width: calc(100% - 32px);
+  background: #B03C24;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+.modalHeader {
+  display: flex;
+  align-items: center;
+  padding: 14px 18px;
+  background: #B03C24;
+}
+.modalHeaderTitle {
+  font-weight: bold;
+  font-size: 18px;
+}
+.modalHeaderClose {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: transparent;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  padding: 6px 8px;
+  font-weight: bold;
+}
+.modalDivider {
+  height: 4px;
+  background: #e5e5e5;
+}
+.modalBody {
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+}
+.modalLeft {
+  flex: 1;
+  background: #B03C24;
+  border-radius: 10px;
+  padding: 16px;
+}
+.modalRight {
+  flex: 1;
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid #eee;
+}
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px;
+  background: #B03C24;
+}
+.modalBtn {
+  padding: 14px 48px;
+  border-radius: 6px;
+  border: none;
+  background: #B03C24;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+/* Order Modal */
+.orderModalCustom {
+  display: flex;
+  flex-direction: row;
+  width: 980px;
+  max-width: 98vw;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  overflow: hidden;
+  background: #FAF5F4; /* ให้โปร่ง */
+}
+.orderModalCustomLeft {
+  flex: 1;
+  background: #B03C24;
+  color: #fff;
+  padding: 32px 24px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+}
+.orderModalCustomHeader {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0px;
+}
+.orderModalCustomTitle {
+  font-size: 26px;
+  font-weight: bold;
+  color: #fff;
+}
+.orderModalCustomClose {
+  margin-left: 370px;
+  background: transparent;
+  border: none;
+  font-size: 32px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+.orderModalCustomTableInfo {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.orderModalCustomTableTag {
+  background: #fff;
+  color: #B03C24;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 15px;
+  font-weight: bold;
+}
+.orderModalCustomItemsGrid {
+  flex: unset;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: unset;
+  max-height: unset;
+  padding-top: 0;
+}
+.orderModalCustomEmpty {
+  grid-column: 1 / span 2;
+  color: #fff;
+  font-size: 18px;
+  text-align: center;
+  padding: 32px 0;
+}
+.orderModalCustomItem {
+  background: #fff;
+  color: #B03C24;
+  border-radius: 12px;
+  padding: 10px 16px 8px 16px;
+  box-shadow: 0 2px 8px #0002;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  max-width: 220px;
+  min-height: 70px;
+  margin-bottom: 0;
+  justify-content: flex-start;
+  gap: 4px;
+}
+.orderModalCustomEmpty{
+   grid-column: 1 / span 2;
+  color: #fff;
+  font-size: 18px;
+  text-align: center;
+  padding: 32px 0;
+}
+.orderModalCustomItemName {
+  font-weight: bold;
+  font-size: 15px;
+  color: #B03C24;
+  margin-bottom: 2px;
+}
+.orderModalCustomItemDetail {
+  font-size: 13px;
+  color: #333;
+  margin-bottom: 4px;
+}
+.orderModalCustomItemActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+.orderModalCustomIncBtn {
+  background: #2ecc40;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.orderModalCustomDecBtn {
+  background: #FD6344;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.orderModalCustomRemoveBtn {
+  background: #6e2c00;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.orderModalCustomRight {
+  width: 380px;
+  background:#FAF5F4;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  z-index: 2;
+}
+.orderModalCustomActions {
+  margin-top: 20px;
+  display: flex;
+  gap: 14px;
+  width: 100%;
+  justify-content: center;
+  padding: 0 22px 12px 22px; /* ✅ มี padding ล่าง */
+  margin-left: 10px;
+}
+.orderModalCustomQrBtn {
+  flex: 1;
+  padding: 14px 0;
+  background: #4CAF50;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+}
+.orderModalCustomPayBtn {
+  flex: 1;
+  padding: 14px 0;
+  background: #FD6344;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+}
+.orderModalCustomReceiptBox {
+  background: #FAF5F4;
+  border-radius: 12px;
+  padding: 28px 22px;
+  width: 100%;
+  height: 100%;
+  margin-left: -10px;   /* ✅ ซ้อนเข้ามาเยอะขึ้น */
+  border-top-left-radius: 20;     /* ✅ ชิดกับฝั่งซ้าย */
+  border-bottom-left-radius: 20;         /* ✅ ให้อยู่บน */
+}
+/* Payment Modal (ตัวอย่าง, สามารถแยกเพิ่มได้) */
+.paymentModal {
+  width: 1000px;
+  max-width: 98vw;
+  background: #FAF5F4;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  min-height: 520px;
+  position: relative;
+  overflow: hidden;
+}
+.paymentModalLeft {
+  background: #B03C24;
+  color: #fff;
+  padding: 32px 24px 24px 24px;
+  border-right: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-right: -20px;
+}
+.paymentModalCenter {
+  background: #FAF5F4;
+  padding: 0px -10px 0px 10px;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  z-index: 2; /* ให้ลอยอยู่ด้านบน */
+  border-right: 2px solid rgba(0,0,0,0.1);
+  position: relative;
+}
+.paymentBackBtn {
+  position: absolute;
+  top: 24px;
+  left: 10px;
+  background: transparent;
+  border: none;
+  color: #B03C24;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 10;
+  padding: 0 8px;
+}
+.paymentModalItem {
+  background: #fff;
+  color: #333;
+  border-radius: 10px;
+  padding: 12px 16px;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.paymentModalRight {
+  background: #FAF5F4;
+  border-top-left-radius: 12px;
+  padding: 32px 24px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  min-width: 320px;
+  max-width: 340px;
+  width: 340px;
+  box-sizing: border-box;
+  align-items: stretch;
+  justify-content: center;
+  height: 100%;         /* fix ความสูง */
+  min-height: 520px;    /* กำหนดขั้นต่ำให้เท่ากับ modal */
+  margin-left:-40px ;
+}
+.paymentSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100%;         /* fix ความสูง */
+  min-height: 550px;    /* กำหนดขั้นต่ำให้เท่ากันทุก tab */
+  margin-left: 60px;
+}
+.paymentTitle {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: black;
+}
+.paymentDivider {
+  height: 3px;
+  background: #666;
+  margin-bottom: 12px;
+}
+.paymentMethodTitle {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: black;
+  font-weight: bold;
+}
+.paymentMethodRow {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.paymentMethodBtn {
+  flex: 1;
+  padding: 12px 0;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
+  background: #E7A092;
+}
+.paymentMethodBtnActive {
+  background: linear-gradient(to bottom, #4a0d00, #a3321e);
+  color: #fff;
+}
+.paymentMethodBtnCashInactive {
+  color: #fff;
+}
+.qrSection {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.qrLogo {
+  margin-bottom: 8px;
+  height: 32px;
+}
+.qrImageRow {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.qrImage {
+  width: 160px;
+  height: 160px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+.qrCompany {
+  color: black;
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+.qrAmount {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.qrThank {
+  color: black;
+  font-weight: bold;
+  font-size: 16px;
+}
+.qrSaveBtn {
+  width: 100%;
+  padding: 12px 0;
+  background: #4C0D01;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  margin-top: 8px;
+}
+.cashSectionTitle {
+  font-size: 20px;
+  margin-bottom: 6px;
+  color: black;
+  font-weight: bold;
+}
+.cashInput {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #B03C24;
+  border: 1px solid #ccc;
+  text-align: right;
+  font-weight: bold;
+  color: #fff;
+}
+.cashChangeTitle {
+  font-size: 20px;
+  margin-top: 12px;
+  margin-bottom: 6px;
+  color: black;
+  font-weight: bold;
+}
+.cashChangeValue {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #B03C24;
+  color: #fff;
+  text-align: right;
+  font-weight: bold;
+}
+.cashConfirmBtn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 10px 0;
+  background: #B03C24;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.qrOrderOverlay {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px #0005;
+  padding: 32px 24px 24px 24px;
+  min-width: 340px;
+  max-width: 90vw;
+  margin: 60px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.qrOrderHeader {
+  font-size: 22px;
+  font-weight: bold;
+  color: #B03C24;
+  margin-bottom: 12px;
+}
+.qrOrderTable {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 18px;
+}
+.qrOrderCenter {
+  margin-bottom: 24px;
+}
+.qrOrderImage {
+  width: 180px;
+  height: 180px;
+  border-radius: 12px;
+  border: 1px solid #eee;
+}
+.qrOrderCloseBtn {
+  margin-top: 8px;
+  padding: 10px 0;
+  width: 100%;
+  background: #B03C24;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+.qrOrderPrintBtn {
+  width: 100%;
+  padding: 10px 0;
+  background: #2ecc40;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+.modalBtn1 {
+  padding: 8px 24px;
+  border-radius: 6px;
+  border: none;
+  background: #B03C24;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+.modalBtn2 {
+  padding: 8px 24px;
+  border-radius: 6px;
+  border: none;
+  background: #FAF5F4;
+  color: #B03C24;
+  cursor: pointer;
+  font-weight: bold;
+}
+.sidebarDivider {
+  text-align: center;
+  border-bottom: 8px solid #fff;
+  margin-bottom: 12px;
+  border-radius: 12px;
+}
+.sidebarDivider1{
+  text-align: center;
+  border-top: 6px solid #fff;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  margin-right: 10px;
+}

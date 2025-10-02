@@ -1,0 +1,92 @@
+[
+  {
+    "id": "T1",
+    "capacity": 4,
+    "status": "available",
+    "qr": "/qr/T1.png"
+  },
+  {
+    "id": "T2",
+    "capacity": 2,
+    "status": "available",
+    "qr": "/qr/T2.png"
+  },
+  {
+    "id": "T3",
+    "capacity": 4,
+    "status": "available",
+    "qr": "/qr/T3.png"
+  },
+  {
+    "id": "T4",
+    "capacity": 5,
+    "status": "available",
+    "qr": "/qr/T4.png"
+  },
+  {
+    "id": "T5",
+    "capacity": 2,
+    "status": "available",
+    "qr": "/qr/T5.png"
+  },
+  {
+    "id": "T6",
+    "capacity": 4,
+    "status": "available",
+    "qr": "/qr/T6.png"
+  },
+  {
+    "id": "T7",
+    "capacity": 4,
+    "status": "available",
+    "qr": "/qr/T7.png"
+  },
+  {
+    "id": "T8",
+    "capacity": 6,
+    "status": "available",
+    "qr": "/qr/T8.png"
+  },
+  {
+    "id": "T9",
+    "capacity": 2,
+    "status": "available",
+    "qr": "/qr/T9.png"
+  },
+  {
+    "id": "T10",
+    "capacity": 4,
+    "status": "available",
+    "qr": "/qr/T10.png"
+  },
+  {
+    "id": "T11",
+    "capacity": 6,
+    "status": "available",
+    "qr": "/qr/T11.png"
+  },
+  {
+    "id": "T12",
+    "capacity": 4,
+    "status": "available",
+    "qr": "/qr/T12.png"
+  },
+  {
+    "id": "T13",
+    "capacity": 2,
+    "status": "available",
+    "qr": "/qr/T13.png"
+  },
+  {
+    "id": "T14",
+    "capacity": 4,
+    "status": "available",
+    "qr": "/qr/T14.png"
+  },
+  {
+    "id": "T15",
+    "capacity": 6,
+    "status": "available",
+    "qr": "/qr/T15.png"
+  }
+]

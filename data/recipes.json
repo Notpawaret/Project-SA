@@ -1,0 +1,307 @@
+[
+  {
+    "menuId": "M001",
+    "ingredients": [
+      {
+        "ingredientId": "F009",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "F010",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "F011",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "W025",
+        "amount": 1,
+        "unit": "ลิตร"
+      }
+    ]
+  },
+  {
+    "menuId": "M002",
+    "ingredients": [
+      {
+        "ingredientId": "L002",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "F006",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "W025",
+        "amount": 1,
+        "unit": "ลิตร"
+      },
+      {
+        "ingredientId": "V013",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "V014",
+        "amount": 2,
+        "unit": "กิโลกรัม"
+      }
+    ]
+  },
+  {
+    "menuId": "M003",
+    "ingredients": [
+      {
+        "ingredientId": "L004",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "F007",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "W025",
+        "amount": 1,
+        "unit": "ลิตร"
+      },
+      {
+        "ingredientId": "V015",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      }
+    ]
+  },
+  {
+    "menuId": "M004",
+    "ingredients": [
+      {
+        "ingredientId": "L003",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "F008",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "W025",
+        "amount": 1,
+        "unit": "ลิตร"
+      },
+      {
+        "ingredientId": "V017",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      }
+    ]
+  },
+  {
+    "menuId": "M005",
+    "ingredients": [
+      {
+        "ingredientId": "F006",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "C018",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "C022",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      }
+    ]
+  },
+  {
+    "menuId": "M006",
+    "ingredients": [
+      {
+        "ingredientId": "F006",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "V023",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      }
+    ]
+  },
+  {
+    "menuId": "M007",
+    "ingredients": [
+      {
+        "ingredientId": "F006",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "C018",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "C019",
+        "amount": 1,
+        "unit": "ลิตร"
+      }
+    ]
+  },
+  {
+    "menuId": "M008",
+    "ingredients": [
+      {
+        "ingredientId": "S020",
+        "amount": 1,
+        "unit": "ลิตร"
+      },
+      {
+        "ingredientId": "S021",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      }
+    ]
+  },
+  {
+    "menuId": "M009",
+    "ingredients": [
+      {
+        "ingredientId": "S020",
+        "amount": 1,
+        "unit": "ลิตร"
+      }
+    ]
+  },
+  {
+    "menuId": "M010",
+    "ingredients": [
+      {
+        "ingredientId": "P027",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "O026",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      }
+    ]
+  },
+  {
+    "menuId": "M011",
+    "ingredients": [
+      {
+        "ingredientId": "P028",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "O026",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      }
+    ]
+  },
+  {
+    "menuId": "M012",
+    "ingredients": [
+      {
+        "ingredientId": "P027",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "P024",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "O026",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      }
+    ]
+  },
+  {
+    "menuId": "M013",
+    "ingredients": [
+      {
+        "ingredientId": "S020",
+        "amount": 1,
+        "unit": "ลิตร"
+      },
+      {
+        "ingredientId": "S021",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "O026",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      }
+    ]
+  },
+  {
+    "menuId": "M014",
+    "ingredients": [
+      {
+        "ingredientId": "S029",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "S020",
+        "amount": 1,
+        "unit": "ลิตร"
+      },
+      {
+        "ingredientId": "O026",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      }
+    ]
+  },
+  {
+    "menuId": "M015",
+    "ingredients": [
+      {
+        "ingredientId": "S020",
+        "amount": 1,
+        "unit": "ลิตร"
+      },
+      {
+        "ingredientId": "S021",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      }
+    ]
+  },
+  {
+    "menuId": "M016",
+    "ingredients": [
+      {
+        "ingredientId": "O026",
+        "amount": 1,
+        "unit": "กิโลกรัม"
+      },
+      {
+        "ingredientId": "S020",
+        "amount": 1,
+        "unit": "ลิตร"
+      }
+    ]
+  }
+]

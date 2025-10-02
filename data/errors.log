@@ -1,0 +1,58 @@
+[
+  {
+    "time": "2025-09-27T09:16:48.347Z",
+    "method": "POST",
+    "url": "/api/orders",
+    "status": 400,
+    "message": "โต๊ะ T1 มีออเดอร์ที่ยัง active อยู่แล้ว",
+    "traceId": "5f8d89c4e3dc"
+  },
+  {
+    "time": "2025-09-27T09:19:39.834Z",
+    "method": "POST",
+    "url": "/api/reservations",
+    "status": 400,
+    "message": "dateTime ต้องเป็น ISO string",
+    "traceId": "72b019b949f7"
+  },
+  {
+    "time": "2025-09-27T09:19:53.210Z",
+    "method": "POST",
+    "url": "/api/reservations",
+    "status": 400,
+    "message": "dateTime ต้องเป็น ISO string",
+    "traceId": "23569aaedc0a"
+  },
+  {
+    "time": "2025-09-27T10:06:05.838Z",
+    "method": "POST",
+    "url": "/api/toppings",
+    "status": 400,
+    "message": "topping.id ต้องเป็น string",
+    "traceId": "a55ed7722734"
+  },
+  {
+    "time": "2025-09-27T10:06:11.325Z",
+    "method": "POST",
+    "url": "/api/toppings",
+    "status": 400,
+    "message": "topping.id ต้องเป็น string",
+    "traceId": "27cd55bdffec"
+  },
+  {
+    "time": "2025-09-27T10:06:20.981Z",
+    "method": "POST",
+    "url": "/api/toppings",
+    "status": 400,
+    "message": "topping.id ต้องเป็น string",
+    "traceId": "83aa93260255"
+  },
+  {
+    "time": "2025-09-27T10:07:16.711Z",
+    "method": "POST",
+    "url": "/api/ingredients",
+    "status": 400,
+    "message": "ingredient.id ต้องเป็น string",
+    "traceId": "6b5b6a8d3d4a"
+  }
+]

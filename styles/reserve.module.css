@@ -1,0 +1,221 @@
+/* Navbar */
+.navbar {
+  background: linear-gradient(to bottom, #4C0D01, #A63C1A, #FF5500);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* ทำให้ logo อยู่ซ้ายสุด และลิงก์ไปอยู่ขวา */
+  padding: 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.navRight {
+  display: flex;
+  gap: 15px;
+}
+
+.navLink {
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.navLink:hover {
+  color: #333;
+  background: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+/* Container */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #EE9685;
+  /* สีพื้นหลัง */
+  font-family: 'Prompt', "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ฟอร์ม */
+.formCard {
+  background: linear-gradient(to bottom, #4E0D00, #D3542E);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  width: 600px;
+}
+
+.formTitle {
+  color: white;
+  font-size: 22px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  /* 3 ช่องต่อแถว */
+  gap: 20px;
+}
+
+.formGroup,
+.formGroupFull {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.formGroup label,
+.formGroupFull label {
+  color: white;
+  /* ✅ หัวข้อเป็นสีขาว */
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.formGroup input,
+.formGroupFull input,
+.formGroup textarea,
+.formGroupFull textarea {
+  color: #000000;
+  /* ✅ ข้อความที่กรอกเป็นสีดำ */
+  background: #ffffff;
+  /* ✅ พื้นหลังขาว */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 16px;
+}
+
+/* กรณีพิเศษ textarea ให้เต็มแถว */
+.formGroupFull {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+.formGroupFull label {
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.formGroupFull textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #ffff;
+}
+
+/* ปุ่ม */
+.formActions {
+  grid-column: span 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.homeButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 45px;
+  height: 45px;
+  border: 2px solid white;
+  /* ✅ กรอบวงกลม */
+  border-radius: 50%;
+  font-size: 20px;
+  color: white;
+  text-decoration: none;
+  background: transparent;
+  transition: 0.3s;
+}
+
+.homeButton:hover {
+  background: white;
+  color: #4E0D00;
+}
+
+.submitButton {
+  padding: 12px 20px;
+  background-color: #ff914d;
+  border: 2px solid white;
+  /* ✅ เพิ่มกรอบ */
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.submitButton:hover {
+  background-color: #ff6f1a;
+}
+
+/* success & error */
+.successMsg {
+  color: lightgreen;
+  margin-top: 10px;
+}
+
+.errorMsg {
+  color: #ffdddd;
+  margin-top: 10px;
+}
+
+/* Footer */
+.footer {
+  background: linear-gradient(to right, #FD6344, #FF7F50);
+  padding: 30px 20px;
+  margin-top: 40px;
+}
+
+.footer h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+.footer .branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.footer .branch {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.sideImage {
+  width: 81%;
+  height: 75%;
+  border-radius: 10px;
+  transform: translateX(30px);
+  transform: translateY(-20px);
+}
+
+.leftTitle {
+  color: #4E0D00;
+  font-size: 28px;
+  margin-bottom: 20px;
+  text-align: center;
+  transform: translateY(10px);
+  transform: translateX(-47px);
+  font: bold 28px 'Prompt', sans-serif;
+}

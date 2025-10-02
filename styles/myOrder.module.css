@@ -1,0 +1,234 @@
+.myOrderBg {
+  background: #FFF7F2; /* ✅ พื้นหลังครีม */
+  min-height: 100vh;
+  padding: 24px;
+  font-family: "Prompt", "Inter", Arial, sans-serif;
+}
+
+/* header */
+.myOrderHeader {
+  font-size: 14px;
+  color: #3B2314; /* ✅ น้ำตาลเข้ม */
+  margin-bottom: 8px;
+}
+
+/* กล่องหลัก */
+.myOrderMainBox {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  max-width: 900px;     /* ✅ จำกัดความกว้าง */
+  margin-left: auto;
+  margin-right: auto;   /* ✅ จัดกึ่งกลาง */
+}
+
+.myOrderTitle1 {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 0;
+  color: #3B2314;
+}
+
+.myOrderTitle2 {
+  font-size: 40px;
+  font-weight: 400;
+  margin-bottom: 24px;
+  color: #F4692B;
+}
+
+/* กล่องสินค้า */
+.myOrderItem {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 16px;
+  gap: 16px;
+}
+
+.myOrderItem img {
+  width: 120px;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.myOrderItemName {
+  font-weight: bold;
+  font-size: 18px;
+  color: #3B2314;
+}
+
+.myOrderItemDesc {
+  color: #555;
+  font-size: 14px;
+}
+
+.myOrderItemTopping {
+  color: #31c64f;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.myOrderItemQty {
+  background: #F4692B;
+  color: #fff;
+  border-radius: 8px;
+  padding: 4px 16px;
+  margin-top: 8px;
+  font-size: 16px;
+  display: inline-block;
+}
+
+/* รวมราคา */
+.myOrderTotal {
+  background: #F4692B;
+  color: #fff;
+  border-radius: 16px;
+  padding: 16px 24px;
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+.myOrderItemRight {
+  text-align: right;
+  min-width: 100px;
+}
+
+/* บนมือถือให้ชิดซ้ายแทน */
+@media (max-width: 700px) {
+  .myOrderItemRight {
+    text-align: left !important;
+    margin-top: 8px;
+  }
+}
+
+
+/* ปุ่ม */
+.myOrderBtn {
+  background: #3B2314;
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 12px 40px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 12px;
+  transition: 0.2s;
+}
+
+.myOrderBtn:hover {
+  opacity: 0.9;
+}
+
+/* ============= Responsive ============= */
+@media (max-width: 900px) {
+  .myOrderMainBox {
+    padding: 16px;
+  }
+
+  .myOrderTitle1 {
+    font-size: 36px;
+  }
+
+  .myOrderTitle2 {
+    font-size: 28px;
+  }
+
+  .myOrderItem img {
+    width: 90px;
+  }
+}
+
+@media (max-width: 700px) {
+  .myOrderMainBox {
+    padding: 12px !important;
+    border-radius: 10px !important;
+  }
+
+  .myOrderItem {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding: 10px !important;
+  }
+
+  .myOrderItem img {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .myOrderTotal {
+    flex-direction: column !important;
+    gap: 8px !important;
+    font-size: 18px !important;
+    padding: 12px !important;
+  }
+
+  .myOrderBtn {
+    width: 100% !important;
+    padding: 14px 0 !important;
+    font-size: 18px !important;
+    border-radius: 10px !important;
+    margin-left: 0 !important;
+    margin-top: 10px !important;
+  }
+}
+@media (max-width: 500px) {
+  .myOrderBg {
+    padding: 6px !important;
+  }
+  .myOrderMainBox {
+    padding: 6px !important;
+    border-radius: 6px !important;
+    max-width: 100vw !important;
+  }
+  .myOrderTitle1 {
+    font-size: 22px !important;
+    margin-bottom: 2px !important;
+  }
+  .myOrderTitle2 {
+    font-size: 16px !important;
+    margin-bottom: 10px !important;
+  }
+  .myOrderItem {
+    padding: 6px !important;
+    gap: 4px !important;
+    margin-bottom: 10px !important;
+  }
+  .myOrderItem img {
+    width: 80px !important;
+    height: 80px !important;
+    border-radius: 8px !important;
+  }
+  .myOrderItemName {
+    font-size: 13px !important;
+  }
+  .myOrderItemDesc, .myOrderItemTopping {
+    font-size: 11px !important;
+  }
+  .myOrderItemQty {
+    font-size: 12px !important;
+    padding: 2px 8px !important;
+  }
+  .myOrderTotal {
+    font-size: 14px !important;
+    padding: 8px !important;
+    border-radius: 8px !important;
+  }
+  .myOrderBtn {
+    font-size: 14px !important;
+    padding: 10px 0 !important;
+    border-radius: 8px !important;
+    margin-top: 6px !important;
+  }
+}

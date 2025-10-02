@@ -1,0 +1,152 @@
+[
+  {
+    "id": "E002",
+    "name": "สมหญิง อร่อย",
+    "age": 32,
+    "role": "เชฟ",
+    "phone": "0822222222",
+    "email": "somying@gmail.com",
+    "startDate": "2021-11-01T00:00:00.000Z",
+    "salary": 20000
+  },
+  {
+    "id": "E003",
+    "name": "ปิยะวัฒน์ มีเกษ",
+    "age": 19,
+    "role": "ผู้ช่วยครัว",
+    "phone": "0833333333",
+    "email": "piyawat@gmail.com",
+    "startDate": "2024-01-20T00:00:00.000Z",
+    "salary": 12000
+  },
+  {
+    "id": "E004",
+    "name": "จัตวา ตรีโท",
+    "age": 25,
+    "role": "พนักงานเสิร์ฟ",
+    "phone": "0844444444",
+    "email": "jatava@gmail.com",
+    "startDate": "2022-03-12T00:00:00.000Z",
+    "salary": 13000
+  },
+  {
+    "id": "E005",
+    "name": "ธนพล ศรีสุข",
+    "age": 29,
+    "role": "เชฟ",
+    "phone": "0855555555",
+    "email": "thanapon@gmail.com",
+    "startDate": "2020-09-05T00:00:00.000Z",
+    "salary": 21000
+  },
+  {
+    "id": "E006",
+    "name": "กมลวรรณ สวยงาม",
+    "age": 27,
+    "role": "พนักงานต้อนรับ",
+    "phone": "0866666666",
+    "email": "kamonwan@gmail.com",
+    "startDate": "2023-02-01T00:00:00.000Z",
+    "salary": 14000
+  },
+  {
+    "id": "E007",
+    "name": "อาทิตย์ ทองดี",
+    "age": 35,
+    "role": "ผู้จัดการ",
+    "phone": "0877777777",
+    "email": "arthit@gmail.com",
+    "startDate": "2019-07-10T00:00:00.000Z",
+    "salary": 30000
+  },
+  {
+    "id": "E008",
+    "name": "วิภา ใจบุญ",
+    "age": 30,
+    "role": "แคชเชียร์",
+    "phone": "0888888888",
+    "email": "wipa@gmail.com",
+    "startDate": "2021-05-15T00:00:00.000Z",
+    "salary": 16000
+  },
+  {
+    "id": "E009",
+    "name": "สุริยา สว่าง",
+    "age": 23,
+    "role": "พนักงานครัว",
+    "phone": "0899999999",
+    "email": "suriya@gmail.com",
+    "startDate": "2024-04-20T00:00:00.000Z",
+    "salary": 12500
+  },
+  {
+    "id": "E010",
+    "name": "นันท์นภัส ชื่นใจ",
+    "age": 26,
+    "role": "พนักงานเสิร์ฟ",
+    "phone": "0801111222",
+    "email": "nannapas@gmail.com",
+    "startDate": "2023-08-05T00:00:00.000Z",
+    "salary": 13500
+  },
+  {
+    "id": "E011",
+    "name": "พิชญา มั่งคั่ง",
+    "age": 31,
+    "role": "เชฟ",
+    "phone": "0803333444",
+    "email": "pitchaya@gmail.com",
+    "startDate": "2020-11-11T00:00:00.000Z",
+    "salary": 22000
+  },
+  {
+    "id": "E012",
+    "name": "จิราพร น่ารัก",
+    "age": 22,
+    "role": "ผู้ช่วยครัว",
+    "phone": "0805555666",
+    "email": "jiraporn@gmail.com",
+    "startDate": "2024-05-01T00:00:00.000Z",
+    "salary": 11500
+  },
+  {
+    "id": "E013",
+    "name": "วรพล ขยันดี",
+    "age": 34,
+    "role": "เชฟ",
+    "phone": "0807777888",
+    "email": "worapol@gmail.com",
+    "startDate": "2018-12-25T00:00:00.000Z",
+    "salary": 25000
+  },
+  {
+    "id": "E014",
+    "name": "สายฝน สดใส",
+    "age": 24,
+    "role": "พนักงานต้อนรับ",
+    "phone": "0809999000",
+    "email": "saifon@gmail.com",
+    "startDate": "2023-10-10T00:00:00.000Z",
+    "salary": 14500
+  },
+  {
+    "id": "E015",
+    "name": "กิตติคุณ พากเพียร",
+    "age": 28,
+    "role": "แคชเชียร์",
+    "phone": "0812222333",
+    "email": "kittikhun@gmail.com",
+    "startDate": "2022-06-30T00:00:00.000Z",
+    "salary": 15500
+  },
+  {
+    "id": "E016",
+    "name": "พีรากร ปรีบัว",
+    "age": 19,
+    "role": "แคชเชียร์",
+    "phone": "0812322363",
+    "email": "peerakorn@gmail.com",
+    "startDate": "2023-04-19T00:00:00.000Z",
+    "salary": 15500
+  }
+]

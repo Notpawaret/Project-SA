@@ -1,0 +1,259 @@
+[
+  {
+    "id": "M001",
+    "name": "ก๋วยเตี๋ยวต้มยำทะเล",
+    "price": 50,
+    "image": "/uploads/menus/M001.jpg",
+    "category": "ก๋วยเตี๋ยว",
+    "description": "ก๋วยเตี๋ยวต้มยำรวมทะเล",
+    "recommended": true,
+    "ingredients": [
+      "F009",
+      "L004"
+    ],
+    "toppings": [
+      "T030",
+      "T031",
+      "T032",
+      "T033"
+    ]
+  },
+  {
+    "id": "M002",
+    "name": "ก๋วยเตี๋ยวหมูน้ำตก",
+    "price": 60,
+    "image": "/uploads/menus/M002.jpg",
+    "category": "ก๋วยเตี๋ยว",
+    "description": "ก๋วยเตี๋ยวน้ำตกหมูสด",
+    "recommended": true,
+    "ingredients": [
+      "L002",
+      "F006",
+      "W025",
+      "V013",
+      "V014"
+    ],
+    "toppings": [
+      "T030",
+      "T031",
+      "T032",
+      "T033"
+    ]
+  },
+  {
+    "id": "M003",
+    "name": "ก๋วยเตี๋ยวไก่มะระ",
+    "price": 65,
+    "image": "/uploads/menus/M003.jpg",
+    "category": "ก๋วยเตี๋ยว",
+    "description": "ก๋วยเตี๋ยวไก่มะระต้มยำ",
+    "recommended": false,
+    "ingredients": [
+      "L004",
+      "F007",
+      "W025",
+      "V015"
+    ],
+    "toppings": [
+      "T030",
+      "T031"
+    ]
+  },
+  {
+    "id": "M004",
+    "name": "ก๋วยเตี๋ยวเนื้อเปื่อย",
+    "price": 50,
+    "image": "/uploads/menus/M004.jpg",
+    "category": "ก๋วยเตี๋ยว",
+    "description": "ก๋วยเตี๋ยวเนื้อเปื่อยน้ำซุปเข้มข้น",
+    "recommended": true,
+    "ingredients": [
+      "L003",
+      "F008",
+      "W025",
+      "V017"
+    ],
+    "toppings": [
+      "T030",
+      "T031",
+      "T032"
+    ]
+  },
+  {
+    "id": "M005",
+    "name": "เกี๊ยวทอด",
+    "price": 25,
+    "image": "/uploads/menus/M005.jpg",
+    "category": "ของทานเล่น",
+    "description": "กรอบนอกนุ่มใน เสิร์ฟพร้อมน้ำจิ้มหวาน",
+    "recommended": true,
+    "ingredients": [
+      "F006",
+      "C018",
+      "C022"
+    ],
+    "toppings": []
+  },
+  {
+    "id": "M006",
+    "name": "ลูกชิ้นปิ้ง",
+    "price": 20,
+    "image": "/uploads/menus/M006.jpg",
+    "category": "ของทานเล่น",
+    "description": "1 ชุด มี 4 ไม้",
+    "recommended": false,
+    "ingredients": [
+      "F006",
+      "V023"
+    ],
+    "toppings": []
+  },
+  {
+    "id": "M007",
+    "name": "หมูสะเต๊ะ",
+    "price": 25,
+    "image": "/uploads/menus/M007.jpg",
+    "category": "ของทานเล่น",
+    "description": "1 ชุด มี 5 ไม้",
+    "recommended": true,
+    "ingredients": [
+      "F006",
+      "C018",
+      "C019"
+    ],
+    "toppings": []
+  },
+  {
+    "id": "M008",
+    "name": "กล้วยปิ้ง",
+    "price": 25,
+    "image": "/uploads/menus/M008.jpg",
+    "category": "ของทานเล่น",
+    "description": "1 ชุดมี 5 ไม้",
+    "recommended": true,
+    "ingredients": [
+      "S020",
+      "S021"
+    ],
+    "toppings": []
+  },
+  {
+    "id": "M009",
+    "name": "น้ำกะเจี๊ยบ",
+    "price": 20,
+    "image": "/uploads/menus/M009.jpg",
+    "category": "เครื่องดื่ม",
+    "description": "หวานเย็นสดชื่น",
+    "recommended": false,
+    "ingredients": [
+      "S020"
+    ],
+    "toppings": []
+  },
+  {
+    "id": "M010",
+    "name": "ชาไทย",
+    "price": 30,
+    "image": "/uploads/menus/M010.jpg",
+    "category": "เครื่องดื่ม",
+    "description": "ชาไทยหอมมัน",
+    "recommended": true,
+    "ingredients": [
+      "P027",
+      "O026"
+    ],
+    "toppings": []
+  },
+  {
+    "id": "M011",
+    "name": "อัญชันมะนาว",
+    "price": 25,
+    "image": "/uploads/menus/M011.jpg",
+    "category": "เครื่องดื่ม",
+    "description": "รสเปรี้ยวหวาน สีสวยสดชื่น",
+    "recommended": false,
+    "ingredients": [
+      "P028",
+      "O026"
+    ],
+    "toppings": []
+  },
+  {
+    "id": "M012",
+    "name": "ชามะนาว",
+    "price": 25,
+    "image": "/uploads/menus/M012.jpg",
+    "category": "เครื่องดื่ม",
+    "description": "หอมชาแท้ๆ ผสมความเปรี้ยวของมะนาว",
+    "recommended": true,
+    "ingredients": [
+      "P027",
+      "P024",
+      "O026"
+    ],
+    "toppings": []
+  },
+  {
+    "id": "M013",
+    "name": "ลอดช่อง",
+    "price": 35,
+    "image": "/uploads/menus/M013.jpg",
+    "category": "เมนูอื่นๆ",
+    "description": "เส้นลอดช่องเหนียวนุ่ม หอมกะทิ",
+    "recommended": true,
+    "ingredients": [
+      "S020",
+      "S021",
+      "O026"
+    ],
+    "toppings": []
+  },
+  {
+    "id": "M014",
+    "name": "เฉาก๊วยนมสด",
+    "price": 35,
+    "image": "/uploads/menus/M014.jpg",
+    "category": "เมนูอื่นๆ",
+    "description": "เฉาก๊วยนมสดหวานมัน",
+    "recommended": false,
+    "ingredients": [
+      "S029",
+      "S020",
+      "O026"
+    ],
+    "toppings": []
+  },
+  {
+    "id": "M015",
+    "name": "ขนมถ้วย",
+    "price": 25,
+    "image": "/uploads/menus/M015.jpg",
+    "category": "เมนูอื่นๆ",
+    "description": "ขนมถ้วยโบราณ",
+    "recommended": false,
+    "ingredients": [
+      "S020",
+      "S021"
+    ],
+    "toppings": []
+  },
+  {
+    "id": "M016",
+    "name": "น้ำแข็งใส",
+    "price": 40,
+    "image": "/uploads/menus/M016.jpg",
+    "category": "เมนูอื่นๆ",
+    "description": "น้ำแข็งใสเย็นชื่นใจ",
+    "recommended": true,
+    "ingredients": [
+      "O026",
+      "S020"
+    ],
+    "toppings": [
+      "T030",
+      "T031",
+      "T032",
+      "T033"
+    ]
+  }
+]

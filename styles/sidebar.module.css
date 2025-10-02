@@ -1,0 +1,135 @@
+.sidebarPanel {
+  background: #a63c29;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 220px;
+  border-top-right-radius: 20px;
+}
+
+.sidebarPanel {
+  background: linear-gradient(180deg, #c94d2c 0%, #b53c23 100%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 220px;
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px;
+  transition: left 0.28s ease, box-shadow 0.2s;
+  z-index: 1000;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.25);
+}
+
+.sidebarPanel.open {
+  left: 0;
+}
+
+.sideInner {
+  padding: 24px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+}
+
+.sideNav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sideItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #FAF5F4;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.sideItem svg {
+  font-size: 1.2rem;
+  width: 25px;
+  min-width: 25px;
+  height: 25px;
+  line-height: 25px;
+  text-align: center;
+  display: inline-block;
+  margin-right: 10px;
+  border-radius: 2px;
+  transition: color 0.3s;
+}
+
+.sideItem:hover {
+  background: #a63c2996;
+}
+
+.sideItem:hover svg {
+  animation: shake 0.5s infinite;
+}
+
+/* Prevent shake animation for active item */
+.sideActive:hover svg,
+.sideActive svg {
+  animation: none !important;
+}
+
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px) rotate(-5deg);
+  }
+  50% {
+    transform: translateX(5px) rotate(5deg);
+  }
+  75% {
+    transform: translateX(-5px) rotate(-5deg);
+  }
+}
+
+.sideActive {
+  background: #fff;
+  color: #a63c29;
+  font-weight: 700;
+}
+
+/* กัน hover ทับ active */
+.sideActive:hover {
+  background: #fff;
+  color: #a63c29;
+}
+
+/* mobile: hide off-canvas until toggled; align breakpoint with admin pages */
+@media (max-width: 1023px) {
+  .sidebarPanel {
+    left: -260px;
+  }
+  .sidebarPanel.open {
+    left: 0;
+  }
+  /* mobile toggle button (positioning for the icon added in component) */
+  .mobileToggle {
+    display: block;
+  }
+}
+
+/* hide mobile toggle on larger screens */
+@media (min-width: 1024px) {
+  .mobileToggle {
+    display: none;
+  }
+}

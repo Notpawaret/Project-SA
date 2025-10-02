@@ -1,0 +1,397 @@
+.sidebar {
+  width: 250px;
+  background: #B03C24;
+  position: sticky;
+  overflow: hidden;
+  top: 0;
+  color: #fff;
+  padding: 14px 10px 16px;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.sideScroll {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.sideScroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sideScroll::-webkit-scrollbar-thumb {
+  background: #d07a67;
+  border-radius: 8px;
+}
+.sideScroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.railHeader {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.summaryCard {
+  background: #FBF4F2;
+  color: #B03C24;
+  border-radius: 12px;
+  padding: 14px 10px 12px;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  justify-items: start;
+  gap: 6px;
+}
+
+.iconBox {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  background: #971B02;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  place-items: center;
+  margin-left: 4px;
+}
+
+.iconBox img {
+  margin-top: 4px;
+}
+
+.summaryNum {
+  font-size: 22px;
+  font-weight: 800;
+  margin-left: 6px;
+  color: #0A0504;
+}
+
+.summaryLabel {
+  font-size: 18px;
+  font-weight: bold;
+  margin-left: 6px;
+  color: #0A0504;
+}
+
+.actionRow {
+  display: flex;
+  justify-content: space-between; /* ปุ่มซ้าย-ขวา */
+  width: 100%;
+  gap: 10px; /* ระยะห่างระหว่างปุ่ม */
+}
+
+/* ===== การ์ดหมวดหมู่ ===== */
+.catCard {
+  background: #FBF4F2;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* ระยะห่างระหว่างหมวด */
+}
+
+/* ครอบหมวดหมู่แต่ละอัน */
+.catSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* ระยะห่างระหว่างหัวข้อกับ list ข้างใน */
+  padding: 8px 0;
+  background: #FBF4F2; /* คงพื้นหลังให้เหมือนเดิม */
+}
+
+.catTitle {
+  color: black;
+  background-color: #FD6344;
+  font-weight: 800;
+  font-size: 18px;
+  padding: 6px 10px;
+  border-radius: 2rem;
+  text-align: center;
+}
+
+/* ===== รายการด้านซ้าย ===== */
+.navList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.navItem {
+  background: #FBF4F2;
+  border-radius: 10px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 14px;
+  /* border: 1px solid #ffe0d8;     */
+}
+
+.itemLabel {
+  color: #0A0504;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 115px;                  
+}
+
+.badge {
+  background: #971B02;
+  color: #fff;
+  border-radius: 10px;
+  padding: 2px 10px;
+  font-size: 14px;
+  font-weight: 800;
+  min-width: 24px;
+  text-align: center;
+}
+
+/* card section */
+.board {
+  width: 100%;
+  margin: 24px;
+  padding: 0 16px;
+  gap: 20px;
+  overflow-y: auto;    /* ✅ เปิดให้เลื่อน */
+  max-height: calc(100vh - 100px); /* ✅ กันไม่ให้เกินจอ */
+}
+
+.col {
+  display: flex;
+  flex-direction: row; /* ✅ เปลี่ยนจาก column เป็น row */
+  flex-wrap: wrap;     /* ✅ ให้ขึ้นบรรทัดใหม่เมื่อเต็มหน้าจอ */
+  gap: 20px;           /* ระยะห่างระหว่างการ์ด */
+  align-items: flex-start;
+}
+
+.sectionTitle {
+  color: #0A0504;
+  font-weight: 800;
+  font-size: 20px;
+  margin-bottom: 16px;
+  background: #FD6344;
+  border-radius: 2rem;
+  padding: 6px 16px;
+  display: inline-block;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  justify-items: start;
+  align-items: start;
+  padding: auto;
+
+}
+
+/* การ์ดหลัก */
+.card {
+  background: #ffffff;
+  border: 2px solid #e74c3c; /* ขอบสีแดง */
+  border-radius: 14px;
+  min-height: 250px;
+  padding: 24px;
+  width: 320px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: "Prompt", sans-serif;
+  transition: transform 0.2s ease-in-out;
+  justify-content: space-between;
+}
+
+.cardDone {
+  border-color: #27ae60;
+  opacity: 1 !important; /* ขอบสีเขียว */       /* ทำให้การ์ดดูจางลงเล็กน้อย */
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* เวลาหัวการ์ด */
+.cardTime {
+  color: #000000;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+/* ข้อมูลโต๊ะและลูกค้า */
+.cardHeaderInfo {
+  background: #E9CEC8;
+  padding: 8px 16px;       /* ✅ เพิ่ม padding ให้กว้างขึ้น */
+  border-radius: 8px;
+  font-size: 15px;
+  color: #333;
+  line-height: 1.8;          /* ✅ เว้นระยะบรรทัดมากขึ้น */
+  display: flex;             /* ✅ ใช้ flexbox */
+  flex-direction: column;    /* จัดเรียงเป็นแนวตั้ง */
+  gap: 8px;                   /* ระยะห่างระหว่าง "โต๊ะ" กับ "ID" */
+}
+
+.cardHeaderDone {
+  background: #D4EFDF; /* พื้นหลังสีเขียวอ่อน */
+}
+
+.cardList li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 16px;
+  border-bottom: 1px dashed #ddd;
+}
+
+.cardList li:last-child {
+  border-bottom: none;
+}
+
+/* สถานะ */
+.cardStatus {
+  font-size: 15px;
+  font-weight: bold;
+  color: black
+}
+
+.actionRow {
+  width: 100%;            /* ✅ container ขยายเต็ม */
+  margin-top: auto;       /* ดันปุ่มไปล่างสุดของ card */
+}
+
+/* ปุ่ม */
+.primaryBtn,
+.cancelBtn {
+  flex: 1;
+  text-align: center;
+  font-size: 18px; /* ฟ้อนต์เท่ากัน */
+  font-weight: bold; /* ตัวหนา */
+  color: white;
+  padding: 14px 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.primaryBtn {
+  background-color: #28a745; /* เขียว */
+}
+
+.cancelBtn {
+  background-color: #d9534f; /* แดง */
+}
+
+.primaryBtn:hover {
+  background-color: #218838; /* สีเขียวเข้มขึ้น */
+  transform: scale(1.05); /* ขยายเล็กน้อย */
+}
+
+.cancelBtn:hover {
+  background-color: #c9302c; /* สีแดงเข้มขึ้น */
+  transform: scale(1.05);
+}
+
+.primaryBtn,
+.cancelBtn {
+  flex: 1; /* ให้ปุ่มขยายเท่ากัน */
+  max-width: 48%; /* แต่ละปุ่มกว้างสุด 48% */
+  text-align: center;
+}
+
+
+/* Container ของปุ่มด้านบน */
+.topButtons {
+  display: flex;
+  justify-content: flex-start; /* ปุ่มอยู่ซ้าย */
+  gap: 20px; /* เว้นช่องระหว่างปุ่ม */
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+/* ปุ่มสีส้ม */
+.orangeBtn {
+  background: #ff6347; /* สีส้ม */
+  color: black;
+  font-weight: 800;
+  font-size: 20px;
+  border: none;
+  border-radius: 2rem;
+  padding: 10px 20px;
+  cursor: pointer;
+  display: inline-block;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, background 0.3s ease;
+  white-space: nowrap; /* ป้องกันตัวหนังสือหักบรรทัด */
+}
+
+.orangeBtn:hover {
+  background: #e4573d;
+  transform: scale(1.02); /* ขยายเล็กน้อยเวลา hover */
+}
+
+.clearBtn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 14px 0;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  width: 100%;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.clearBtn:hover {
+  background: #c0392b;
+  transform: scale(1.02);
+}
+
+.cardList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: #000000;
+}
+
+.cardList li {
+  font-size: 16px;
+  margin: 4px 0;
+}
+
+.cardsGrid {
+  display: flex;
+  flex-wrap: wrap; /* ✅ ให้การ์ดขึ้นบรรทัดใหม่เมื่อเต็มหน้าจอ */
+  gap: 20px; /* ระยะห่างระหว่างการ์ด */
+  justify-content: flex-start; /* ✅ จัดเรียงเริ่มจากซ้ายไปขวา */
+  align-items: flex-start; /* ทำให้การ์ดเรียงบนเส้นเดียวกัน */
+}
+
+.statusCancelledText {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+.toppingText {
+  font-size: 13px;
+  color: #555;
+  margin-top: 4px;
+}
+
+.noteText {
+  font-size: 13px;
+  color: #B03C24;
+  margin-top: 2px;
+}

@@ -1,0 +1,205 @@
+.container {
+  display: flex;
+  min-height: 100vh;
+  background: #fff8f6;
+}
+
+
+.main {
+  flex: 1;
+  padding: 40px 48px;
+  margin-left: 220px;
+
+}
+
+.menuGrid {
+  /* prevent grid from going under sidebar */
+  padding-left: 20px;
+  
+}
+
+@media (max-width: 1023px) {
+  .main {
+    margin-left: 0;
+  }
+
+  .menuGrid {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .main {
+    margin-left: 0;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #971B02;
+  color: #000;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.subtitle {
+  color: #971B02;
+  margin-top: 2px;
+  font-weight: 200;
+  font-size: 14px;
+  line-height: 1.1;
+}
+
+.categoryRow {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 32px;
+}
+
+.categoryBtn {
+  background: #FD6344;
+  color: #FAF5F4;
+  font-weight: bold;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 28px;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px #ff7a4d33;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.categoryBtn:hover {
+  animation: explode 0.3s forwards;
+  box-shadow: 0 0 12px #df4d2f;
+}
+
+@keyframes explode {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  60% {
+    transform: scale(0.9);
+  }
+
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+.categoryBtn.active,
+.categoryBtn:focus {
+  background: #4C0D01;
+  color: #FAF5F4;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 #E32802;
+  }
+
+  70% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 12px rgba(155, 89, 182, 0);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(155, 89, 182, 0);
+  }
+}
+
+.menuGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.addMenuCard {
+  border: 2px dashed #ff7a4d;
+  border-radius: 16px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 350px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  /* กัน before ล้นออกนอก */
+}
+
+.addMenuCard::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background-color: #ecb6a4;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.5s ease, width 0s 0.5s, height 0s 0.5s;
+  z-index: 0;
+}
+
+.addMenuCard:hover::before {
+  width: 200%;
+  height: 200%;
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.5s ease;
+}
+
+.addMenuInner {
+  position: relative;
+  /* เอาไว้ให้ข้อความอยู่เหนือ before */
+  text-align: center;
+  color: #ff7a4d;
+  font-size: 2rem;
+  z-index: 1;
+}
+
+.menuCard {
+  background: #b53c23;
+  border-radius: 16px;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  position: relative;
+  padding: 18px;
+  color: #fff;
+  font-size: 1.1rem;
+
+}
+
+.removeBtn {
+  background: #ff7a4d;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 1.5rem;
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}

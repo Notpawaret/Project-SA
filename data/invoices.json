@@ -1,0 +1,43 @@
+[
+  {
+    "id": "INV-ad5d6098",
+    "orderId": "ORD-40d9cc94",
+    "tableId": "T1",
+    "items": [
+      {
+        "menuId": "M002",
+        "name": "ก๋วยเตี๋ยวหมูน้ำตก",
+        "qty": 1,
+        "price": 60,
+        "toppings": [],
+        "note": "",
+        "status": "pending"
+      },
+      {
+        "menuId": "M013",
+        "name": "ลอดช่อง",
+        "qty": 1,
+        "price": 35,
+        "toppings": [],
+        "note": "",
+        "status": "pending"
+      }
+    ],
+    "subtotal": 95,
+    "tax": 6.65,
+    "total": 101.65,
+    "cashier": "Cashier",
+    "createdAt": "2025-09-29T12:52:08.361Z"
+  },
+  {
+    "id": "INV-84abad69",
+    "orderId": "ORD-90cb760e",
+    "tableId": "T13",
+    "items": [],
+    "subtotal": 0,
+    "tax": 0,
+    "total": 0,
+    "cashier": "Cashier",
+    "createdAt": "2025-09-30T13:02:20.670Z"
+  }
+]
